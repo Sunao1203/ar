@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>蛇の農場</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+
+    <style>
+        footer {
+            position: fixed;
+            bottom: 60px;
+            left: 10px;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a-scene>
+
+        <a-sky color="lightblue"></a-sky>
+
+        <!-- 蛇 -->
+        <a-entity id="avatar" gltf-model="Snake.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
+                view:third;
+                avatarDirection:180;
+                walk: SnakeArmature|Snake_Walk;
+                idle: SnakeArmature|Snake_Idle;
+                cameraFollow:false;
+                moveSpeed: 10;
+            ">
+        </a-entity>
+
+        <!-- 農場 -->
+        <a-entity id="map" gltf-model="Farm.glb" position="0 0 0" scale="1 1 1" walkable>
+        </a-entity>
+
+
+        <!-- 牛 -->
+        <a-entity id="cow1" gltf-model="Cow.glb" position="30 0 3" scale="1.2 1.2 1.2" rotation="0 45 0" ground="#map"
+            avatar-motion="idle: Idle">
+        </a-entity>
+
+
+        <!-- 牛 -->
+        <a-entity id="cow2" gltf-model="Cow.glb" position="40 0 18" scale="0.7 0.7 0.7" rotation="0 240 0" ground="#map"
+            avatar-motion="idle: Eating">
+        </a-entity>
+
+
+        <!-- 田んぼ -->
+        <a-entity id="crops" gltf-model="Crops.glb" position="-10 0 40" scale="20 20 20" ground="#map">
+        </a-entity>
+
+        <!-- 太陽 -->
+        <a-entity id="sun" gltf-model="Sun.glb" position="0 35 -80" scale="8 8 8">
+        </a-entity>
+
+        <!-- 雲 -->
+        <a-entity id="cloud1" gltf-model="Clouds.glb" position="-25 25 -40" scale="50 50 50">
+        </a-entity>
+
+        <!-- 雲 -->
+        <a-entity id="cloud2" gltf-model="Clouds.glb" position="20 20 -50" scale="15 15 15">
+        </a-entity>
+
+        <!-- 雲 -->
+        <a-entity id="cloud3" gltf-model="Clouds.glb" position="40 22 -20" scale="30 30 30">
+        </a-entity>
+
+        <!-- 大きな鶏 -->
+        <a-entity id="hen" gltf-model="bird.glb" position="0 2 -6" scale="0.05 0.05 0.05" visible="true">
+        </a-entity>
+
+        <!-- AI：小さな鶏をまとめて非表示にする -->
+        <a-entity id="chicks" visible="false">
+
+            <!-- 小さな鶏1 -->
+            <a-entity gltf-model="bird.glb" position="-2 0.9 -10" scale="0.01 0.01 0.01">
+            </a-entity>
+
+            <!-- 小さな鶏2 -->
+            <a-entity gltf-model="bird.glb" position="2 1 -10" scale="0.02 0.02 0.02">
+            </a-entity>
+
+            <!-- 小さな鶏3 -->
+            <a-entity gltf-model="bird.glb" position="0 1 -8" scale="0.01 0.01 0.01">
+            </a-entity>
+
+            <!-- 小さな鶏4 -->
+            <a-entity gltf-model="bird.glb" position="0 1 -12" scale="0.01 0.01 0.01">
+            </a-entity>
+
+            <!-- 小さな鶏5 -->
+            <a-entity gltf-model="bird.glb" position="-2 1 -8" scale="0.02 0.02 0.02">
+            </a-entity>
+
+            <!-- 小さな鶏6 -->
+            <a-entity gltf-model="bird.glb" position="2 1 -8" scale="0.01 0.01 0.01">
+            </a-entity>
+
+            <!-- 小さな鶏7 -->
+            <a-entity gltf-model="bird.glb" position="-2 1 -12" scale="0.02 0.02 0.02">
+            </a-entity>
+
+            <!-- 小さな鶏8 -->
+            <a-entity gltf-model="bird.glb" position="2 1 -12" scale="0.01 0.01 0.01">
+            </a-entity>
+
+        </a-entity>
+
+    </a-scene>
+
+    <footer>
+        <a href="README.md">使用素材</a>
+    </footer>
+
+   <script>
+
+    const avatar = document.getElementById("avatar");
+
+    // AI：効果音の設定
+    const hitSound = new Audio("hit.mp3");
+    const deathSound = new Audio("death.mp3");
+
+
+    // 牛1
+    const cow1 = document.getElementById("cow1");
+    let dead1 = false;
+
+    function checkCow1() {
+        if (dead1 === false && isNear(avatar, cow1, 2.5)) {
+
+            dead1 = true;
+
+            cow1.setAttribute("avatar-motion", {
+                clip: "Death",
+                loop: "once",
+                clampWhenFinished: true,
+            });
+
+            // AI：死亡時の効果音
+            deathSound.currentTime = 0;
+            deathSound.play();
+
+        }
+    }
+
+    setInterval(checkCow1, 100);
+
+
+    // 牛2
+    const cow2 = document.getElementById("cow2");
+    let dead2 = false;
+
+    function checkCow2() {
+        if (dead2 === false && isNear(avatar, cow2, 2.5)) {
+
+            dead2 = true;
+
+            cow2.setAttribute("avatar-motion", {
+                clip: "Death",
+                loop: "once",
+                clampWhenFinished: true,
+            });
+
+            // AI：死亡時の効果音
+            deathSound.currentTime = 0;
+            deathSound.play();
+
+        }
+    }
+
+    setInterval(checkCow2, 100);
+
+
+    // 鶏
+    const hen = document.getElementById("hen");
+    const chicks = document.getElementById("chicks");
+
+    let divided = false;
+
+    function checkHen() {
+        if (divided === false && isNear(avatar, hen, 3)) {
+
+            divided = true;
+
+            // AI：大きな鶏を非表示にする
+            hen.setAttribute("visible", false);
+
+            // AI：小さな鶏を表示する
+            chicks.setAttribute("visible", true);
+
+            // AI：衝突時の効果音
+            hitSound.currentTime = 0;
+            hitSound.play();
+
+        }
+    }
+
+    setInterval(checkHen, 100);
+
+</script>
+
+</body>
+
+</html>
