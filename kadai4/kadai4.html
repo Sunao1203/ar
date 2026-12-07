@@ -79,36 +79,28 @@
 
         <!-- AI：小さな鶏をまとめて非表示にする -->
         <a-entity id="chicks" visible="false">
-
-            <!-- 小さな鶏1 -->
+>
             <a-entity gltf-model="bird.glb" position="-2 0.9 -10" scale="0.01 0.01 0.01">
             </a-entity>
 
-            <!-- 小さな鶏2 -->
             <a-entity gltf-model="bird.glb" position="2 1 -10" scale="0.02 0.02 0.02">
             </a-entity>
 
-            <!-- 小さな鶏3 -->
             <a-entity gltf-model="bird.glb" position="0 1 -8" scale="0.01 0.01 0.01">
             </a-entity>
 
-            <!-- 小さな鶏4 -->
             <a-entity gltf-model="bird.glb" position="0 1 -12" scale="0.01 0.01 0.01">
             </a-entity>
 
-            <!-- 小さな鶏5 -->
             <a-entity gltf-model="bird.glb" position="-2 1 -8" scale="0.02 0.02 0.02">
             </a-entity>
 
-            <!-- 小さな鶏6 -->
             <a-entity gltf-model="bird.glb" position="2 1 -8" scale="0.01 0.01 0.01">
             </a-entity>
 
-            <!-- 小さな鶏7 -->
             <a-entity gltf-model="bird.glb" position="-2 1 -12" scale="0.02 0.02 0.02">
             </a-entity>
 
-            <!-- 小さな鶏8 -->
             <a-entity gltf-model="bird.glb" position="2 1 -12" scale="0.01 0.01 0.01">
             </a-entity>
 
@@ -123,8 +115,6 @@
    <script>
 
     const avatar = document.getElementById("avatar");
-
-    // AI：効果音の設定
     const hitSound = new Audio("hit.mp3");
     const deathSound = new Audio("death.mp3");
 
@@ -143,8 +133,6 @@
                 loop: "once",
                 clampWhenFinished: true,
             });
-
-            // AI：死亡時の効果音
             deathSound.currentTime = 0;
             deathSound.play();
 
@@ -168,8 +156,6 @@
                 loop: "once",
                 clampWhenFinished: true,
             });
-
-            // AI：死亡時の効果音
             deathSound.currentTime = 0;
             deathSound.play();
 
@@ -190,13 +176,10 @@
 
             divided = true;
 
-            // AI：大きな鶏を非表示にする
             hen.setAttribute("visible", false);
 
-            // AI：小さな鶏を表示する
             chicks.setAttribute("visible", true);
 
-            // AI：衝突時の効果音
             hitSound.currentTime = 0;
             hitSound.play();
 
